@@ -1,0 +1,12 @@
+cycle | IF                       | ID                       | EX                       | MEM                      | WB                       | events
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+    1 | 0004 auipc x8,0x0        | 0000 addi x3,x0,0        | (bubble)                 | (bubble)                 | (bubble)                 | 
+    2 | 0008 addi x8,x8,236      | 0004 auipc x8,0x0        | 0000 addi x3,x0,0        | (bubble)                 | (bubble)                 | 
+    3 | 000c lw x11,0(x8)        | 0008 addi x8,x8,236      | 0004 auipc x8,0x0        | 0000 addi x3,x0,0        | (bubble)                 | 
+    4 | 0010 addi x12,x11,1      | 000c lw x11,0(x8)        | 0008 addi x8,x8,236      | 0004 auipc x8,0x0        | 0000 addi x3,x0,0        | rs1<-EX/MEM(00000004); commit 0000
+    5 | 0014 addi x3,x0,2        | 0010 addi x12,x11,1      | 000c lw x11,0(x8)        | 0008 addi x8,x8,236      | 0004 auipc x8,0x0        | rs1<-EX/MEM(000000f0); LOAD-USE STALL (hold PC, IF/ID; bubble->ID/EX); commit 0004
+    6 | 0014 addi x3,x0,2        | 0010 addi x12,x11,1      | (bubble)                 | 000c lw x11,0(x8)        | 0008 addi x8,x8,236      | commit 0008
+    7 | 0018 addi x31,x0,42      | 0014 addi x3,x0,2        | 0010 addi x12,x11,1      | (bubble)                 | 000c lw x11,0(x8)        | rs1<-MEM/WB(00000029); commit 000c
+    8 | 001c beq x12,x31,24      | 0018 addi x31,x0,42      | 0014 addi x3,x0,2        | 0010 addi x12,x11,1      | (bubble)                 | 
+    9 | 0020 jal x0,d4           | 001c beq x12,x31,24      | 0018 addi x31,x0,42      | 0014 addi x3,x0,2        | 0010 addi x12,x11,1      | commit 0010
+   10 | 0024 lw x13,4(x8)        | 0020 jal x0,d4           | 001c beq x12,x31,24      | 0018 addi x31,x0,42      | 0014 addi x3,x0,2        | rs2<-EX/MEM(0000002a); REDIRECT->0024, flush IF/ID+ID/EX; commit 0014

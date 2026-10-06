@@ -1,0 +1,12 @@
+cycle | IF                       | ID                       | EX                       | MEM                      | WB                       | events
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+    1 | 0004 addi x25,x0,0       | 0000 addi x3,x0,0        | (bubble)                 | (bubble)                 | (bubble)                 | 
+    2 | 0008 addi x10,x0,1       | 0004 addi x25,x0,0       | 0000 addi x3,x0,0        | (bubble)                 | (bubble)                 | 
+    3 | 000c beq x10,x10,18      | 0008 addi x10,x0,1       | 0004 addi x25,x0,0       | 0000 addi x3,x0,0        | (bubble)                 | 
+    4 | 0010 addi x25,x25,1      | 000c beq x10,x10,18      | 0008 addi x10,x0,1       | 0004 addi x25,x0,0       | 0000 addi x3,x0,0        | commit 0000
+    5 | 0014 addi x25,x25,1      | 0010 addi x25,x25,1      | 000c beq x10,x10,18      | 0008 addi x10,x0,1       | 0004 addi x25,x0,0       | rs1<-EX/MEM(00000001); rs2<-EX/MEM(00000001); REDIRECT->0018, flush IF/ID+ID/EX; commit 0004
+    6 | 0018 addi x3,x0,2        | (bubble)                 | (bubble)                 | 000c beq x10,x10,18      | 0008 addi x10,x0,1       | commit 0008
+    7 | 001c addi x31,x0,0       | 0018 addi x3,x0,2        | (bubble)                 | (bubble)                 | 000c beq x10,x10,18      | commit 000c
+    8 | 0020 beq x25,x31,28      | 001c addi x31,x0,0       | 0018 addi x3,x0,2        | (bubble)                 | (bubble)                 | 
+    9 | 0024 jal x0,10c          | 0020 beq x25,x31,28      | 001c addi x31,x0,0       | 0018 addi x3,x0,2        | (bubble)                 | 
+   10 | 0028 beq x0,x0,30        | 0024 jal x0,10c          | 0020 beq x25,x31,28      | 001c addi x31,x0,0       | 0018 addi x3,x0,2        | rs2<-EX/MEM(00000000); REDIRECT->0028, flush IF/ID+ID/EX; commit 0018
