@@ -1,3 +1,7 @@
+toolchain: riscv-none-elf-gcc   tests: 147   jobs: 8
+lint (verilator -Wall) core_top           clean
+lint (verilator -Wall) core_single_cycle  clean
+built icarus pipe simulator in 0.1s
 TEST                           RESULT        CYCLES  INSTRET  STALLS  FLUSHES    CPI
 directed/add                   PASS              76       56       0        9  1.357
 directed/addi                  PASS              73       51       0       10  1.431
@@ -186,4 +190,4 @@ FUNCTIONAL COVERAGE (summed over 147 tests)
 lint (verilator -Wall) core_top           clean
 lint (verilator -Wall) core_single_cycle  clean
 
-SUMMARY: 147/147 passed  (icarus, pipe core, 7.3s)
+SUMMARY: 147/147 passed  (icarus, pipe core, 7.7s)
