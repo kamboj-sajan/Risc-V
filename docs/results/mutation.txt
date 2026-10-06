@@ -1,0 +1,10 @@
+FWD_EN=0    directed  killed by 39/39 tests (TIMEOUT)
+FWD_EN=0    hazards   killed by 11/11 tests (TIMEOUT)
+FWD_EN=0    failing hazard tests: branches fwd_ex_ex fwd_mem_ex fwd_priority fwd_store_data jumps load_store load_use_rs1 load_use_rs2 stall_flush x0_chain
+STALL_EN=0  directed  killed by  0/39 tests (-)
+STALL_EN=0  hazards   killed by  5/11 tests (FAIL)
+STALL_EN=0  failing hazard tests: jumps load_store load_use_rs1 load_use_rs2 stall_flush
+FLUSH_EN=0  directed  killed by 39/39 tests (FAIL)
+FLUSH_EN=0  hazards   killed by 11/11 tests (FAIL)
+FLUSH_EN=0  failing hazard tests: branches fwd_ex_ex fwd_mem_ex fwd_priority fwd_store_data jumps load_store load_use_rs1 load_use_rs2 stall_flush x0_chain
+MUTATION SUMMARY: 3/3 mutants killed
