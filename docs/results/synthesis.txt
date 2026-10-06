@@ -1,0 +1,13 @@
+Yosys Yosys 0.69+190 (git sha1 0e8336b4e, Release, Clang /usr/local/osxcross/target/bin/aarch64-apple-darwin25.5-clang++ 21.1.8)
+
+Core logic only (imem/dmem blackboxed):
+  core_top           generic  logic gates=3625  MUX2=2194  flip-flops=1726
+  core_top           ice40    SB_LUT4=1552  SB_DFF*=704  SB_CARRY=333
+  core_top           ecp5     LUT4=2035  TRELLIS_FF=732  CCU2C=173  DPR16X4(LUTRAM)=32  L6MUX21/PFUMX=943
+  core_single_cycle  generic  logic gates=5206  MUX2=1334  flip-flops=1152
+  core_single_cycle  ice40    SB_LUT4=3034  SB_DFF*=1088  SB_CARRY=245
+  core_single_cycle  ecp5     LUT4=1560  TRELLIS_FF=96  CCU2C=127  DPR16X4(LUTRAM)=32  L6MUX21/PFUMX=603
+
+ECP5 LFE5U-85F CABGA381, nextpnr-ecp5 --seed 1, 256-word imem/dmem, syn/syn_top.sv:
+  core_top (pipelined)   fmax = 52.18 MHz   TRELLIS_FF 744/83640  TRELLIS_COMB 2672/83640  TRELLIS_RAMW 32/10455
+  core_single_cycle      fmax = 31.55 MHz   TRELLIS_FF 104/83640  TRELLIS_COMB 4066/83640  TRELLIS_RAMW 160/10455

@@ -14,7 +14,11 @@ module imem #(
 
   logic [31:0] mem [0:WORDS-1];
 
-`ifndef SYNTHESIS
+`ifdef MEM_INIT_FILE
+  // Synthesis (scripts/synth.py): fixed image so the memory is not empty.
+  initial $readmemh(`MEM_INIT_FILE, mem);
+`elsif SYNTHESIS
+`else
   initial begin : load_image
     string hexfile;
     if ($value$plusargs("hex=%s", hexfile)) $readmemh(hexfile, mem);

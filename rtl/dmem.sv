@@ -23,7 +23,11 @@ module dmem #(
   assign in_range = (addr[31:AW] == '0);
   assign rdata    = in_range ? mem[addr[AW-1:2]] : 32'h0;
 
-`ifndef SYNTHESIS
+`ifdef MEM_INIT_FILE
+  // Synthesis (scripts/synth.py): fixed image so the memory is not empty.
+  initial $readmemh(`MEM_INIT_FILE, mem);
+`elsif SYNTHESIS
+`else
   initial begin : load_image
     string hexfile;
     if ($value$plusargs("hex=%s", hexfile)) $readmemh(hexfile, mem);
