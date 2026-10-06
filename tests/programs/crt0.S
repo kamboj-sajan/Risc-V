@@ -4,10 +4,16 @@
 //   * call main()
 //   * main() == 0  -> tohost = 1 (PASS)
 //     main() == n  -> tohost = (n << 1) | 1 (FAIL, n = failing check number)
+#ifndef TOHOST
+#define TOHOST 0x10000
+#endif
+#ifndef STACK_TOP
+#define STACK_TOP 0xFFF0
+#endif
         .section .text.init
         .globl _start
 _start:
-        li      sp, 0xFFF0
+        li      sp, STACK_TOP
         la      t0, __bss_start
         la      t1, __bss_end
 1:      bgeu    t0, t1, 2f
@@ -20,6 +26,6 @@ _start:
         j       4f
 3:      slli    a0, a0, 1
         ori     a0, a0, 1
-4:      li      t0, 0x10000
+4:      li      t0, TOHOST
         sw      a0, 0(t0)
 5:      j       5b

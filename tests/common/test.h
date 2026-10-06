@@ -6,7 +6,9 @@
 #ifndef TEST_H
 #define TEST_H
 
-#define TOHOST  0x10000
+#ifndef TOHOST
+#define TOHOST  0x10000          // overridden for the relocated Spike cross-check build
+#endif
 #define TESTNUM gp
 
 #define TEST_BEGIN            \

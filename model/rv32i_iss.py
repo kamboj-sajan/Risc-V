@@ -68,8 +68,10 @@ class StopSim(Exception):
 
 
 class RV32I:
-    def __init__(self, mem, log=None):
+    def __init__(self, mem, log=None, base=0, tohost=TOHOST):
         self.mem = mem
+        self.base = base          # address of mem[0] (0 for the core; 0x8000_0000 for Spike runs)
+        self.tohost_addr = tohost
         self.x = [0] * 32
         self.pc = 0
         self.log = log
@@ -84,9 +86,10 @@ class RV32I:
 
     def load(self, addr, size, signed):
         self._check_align(addr, size)
-        if addr + size > MEM_SIZE:
+        off = addr - self.base
+        if off < 0 or off + size > MEM_SIZE:
             return 0  # outside RAM: reads as zero
-        v = int.from_bytes(self.mem[addr:addr + size], "little")
+        v = int.from_bytes(self.mem[off:off + size], "little")
         return sext(v, size * 8) & MASK32 if signed else v
 
     def store(self, addr, size, value):
@@ -96,18 +99,20 @@ class RV32I:
         value &= (1 << (size * 8)) - 1
         lane = (value << (8 * off)) & MASK32
         mask = ((1 << size) - 1) << off
-        if addr == TOHOST:
+        ram = addr - self.base
+        if addr == self.tohost_addr:
             self.tohost = value
-        elif addr + size <= MEM_SIZE:
-            self.mem[addr:addr + size] = value.to_bytes(size, "little")
+        elif 0 <= ram and ram + size <= MEM_SIZE:
+            self.mem[ram:ram + size] = value.to_bytes(size, "little")
         return lane, mask
 
     def fetch(self, pc):
         if pc % 4:
             raise StopSim("MISALIGNED_FETCH", pc)
-        if pc + 4 > MEM_SIZE:
+        off = pc - self.base
+        if off < 0 or off + 4 > MEM_SIZE:
             raise StopSim("FETCH_FAULT", pc)
-        return int.from_bytes(self.mem[pc:pc + 4], "little")
+        return int.from_bytes(self.mem[off:off + 4], "little")
 
     # ------------------------------------------------------------------ step
     def step(self):
@@ -273,11 +278,21 @@ def main(argv=None):
     ap.add_argument("hex", help="memory image (.hex, one 32-bit word per line)")
     ap.add_argument("--log", help="commit log output file")
     ap.add_argument("--max-insns", type=int, default=DEFAULT_MAX_INSNS)
+    ap.add_argument("--mem-base", type=lambda s: int(s, 0), default=0,
+                    help="address of the first word of the image (default 0)")
+    ap.add_argument("--tohost", type=lambda s: int(s, 0), default=TOHOST)
+    ap.add_argument("--init-reg", action="append", default=[], metavar="xN=VALUE",
+                    help="preset a register (used to mirror Spike's boot ROM state)")
     args = ap.parse_args(argv)
 
     mem = load_hex(args.hex)
     log = open(args.log, "w") if args.log else None
-    cpu = RV32I(mem, log)
+    cpu = RV32I(mem, log, base=args.mem_base, tohost=args.tohost)
+    cpu.pc = args.mem_base
+    for spec in args.init_reg:
+        reg, val = spec.split("=")
+        cpu.x[int(reg.lstrip("x"))] = int(val, 0) & MASK32
+    cpu.x[0] = 0
     status, code = cpu.run(args.max_insns)
     if log:
         log.close()

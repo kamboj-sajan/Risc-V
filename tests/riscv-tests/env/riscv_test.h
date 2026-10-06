@@ -11,7 +11,9 @@
 #ifndef _ENV_RV32I_PIPELINED_CORE_H
 #define _ENV_RV32I_PIPELINED_CORE_H
 
-#define TOHOST_ADDR 0x10000
+#ifndef TOHOST_ADDR
+#define TOHOST_ADDR 0x10000     // overridden for the relocated Spike cross-check build
+#endif
 #define TESTNUM gp
 
 #define RVTEST_RV64U .macro init; .endm
