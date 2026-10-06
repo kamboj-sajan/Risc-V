@@ -1,0 +1,189 @@
+TEST                           RESULT        CYCLES  INSTRET  STALLS  FLUSHES    CPI
+directed/add                   PASS              76       56       0        9  1.357
+directed/addi                  PASS              73       51       0       10  1.431
+directed/and                   PASS              47       35       0        5  1.343
+directed/andi                  PASS              47       33       0        6  1.424
+directed/auipc                 PASS              63       45       0        8  1.400
+directed/beq                   PASS              92       60       0       15  1.533
+directed/bge                   PASS              74       50       0       11  1.480
+directed/bgeu                  PASS              61       41       0        9  1.488
+directed/blt                   PASS              82       56       0       12  1.464
+directed/bltu                  PASS              69       47       0       10  1.468
+directed/bne                   PASS              86       54       0       15  1.593
+directed/jal                   PASS              67       37       0       14  1.811
+directed/jalr                  PASS              73       45       0       13  1.622
+directed/lb                    PASS              81       53       0       13  1.528
+directed/lbu                   PASS              69       45       0       11  1.533
+directed/lh                    PASS              77       53       0       11  1.453
+directed/lhu                   PASS              63       43       0        9  1.465
+directed/lui                   PASS              52       34       0        8  1.529
+directed/lw                    PASS              67       47       0        9  1.426
+directed/or                    PASS              47       35       0        5  1.343
+directed/ori                   PASS              40       28       0        5  1.429
+directed/sb                    PASS             104       78       0       12  1.333
+directed/sh                    PASS              86       64       0       10  1.344
+directed/sll                   PASS              77       57       0        9  1.351
+directed/slli                  PASS              53       37       0        7  1.432
+directed/slt                   PASS              90       66       0       11  1.364
+directed/slti                  PASS              66       46       0        9  1.435
+directed/sltiu                 PASS              73       51       0       10  1.431
+directed/sltu                  PASS              74       54       0        9  1.370
+directed/sra                   PASS              85       63       0       10  1.349
+directed/srai                  PASS              83       59       0       11  1.407
+directed/srl                   PASS              59       43       0        7  1.372
+directed/srli                  PASS              53       37       0        7  1.432
+directed/sub                   PASS              76       56       0        9  1.357
+directed/sw                    PASS              78       58       0        9  1.345
+directed/system                PASS              33       23       0        4  1.435
+directed/x0_writes             PASS              94       64       0       14  1.469
+directed/xor                   PASS              57       43       0        6  1.326
+directed/xori                  PASS              40       28       0        5  1.429
+hazards/branches               PASS             235      145       0       44  1.621
+hazards/fwd_ex_ex              PASS              83       59       0       11  1.407
+hazards/fwd_mem_ex             PASS              51       37       0        6  1.378
+hazards/fwd_priority           PASS              48       34       0        6  1.412
+hazards/fwd_store_data         PASS              77       57       0        9  1.351
+hazards/jumps                  PASS             120       67       1       25  1.791
+hazards/load_store             PASS              78       54       6        8  1.444
+hazards/load_use_rs1           PASS              71       45       6        9  1.578
+hazards/load_use_rs2           PASS              63       40       5        8  1.575
+hazards/stall_flush            PASS              91       52       7       15  1.750
+hazards/x0_chain               PASS              80       54       0       12  1.481
+nopad/nopad_alu                PASS              61       57       0        0  1.070
+nopad/nopad_mem                PASS              54       50       0        0  1.080
+nopad/nopad_upper              PASS              27       23       0        0  1.174
+riscv-tests/add                PASS             465      429       0       17  1.084
+riscv-tests/addi               PASS             224      206       0        8  1.087
+riscv-tests/and                PASS             485      449       0       17  1.080
+riscv-tests/andi               PASS             180      162       0        8  1.111
+riscv-tests/auipc              PASS              32       22       0        4  1.455
+riscv-tests/beq                PASS             313      255       0       28  1.227
+riscv-tests/bge                PASS             349      273       0       37  1.278
+riscv-tests/bgeu               PASS             374      298       0       37  1.255
+riscv-tests/blt                PASS             313      255       0       28  1.227
+riscv-tests/bltu               PASS             338      280       0       28  1.207
+riscv-tests/bne                PASS             317      255       0       30  1.243
+riscv-tests/jal                PASS              29       19       0        4  1.526
+riscv-tests/jalr               PASS             109       79       0       14  1.380
+riscv-tests/lb                 PASS             237      217       2        8  1.092
+riscv-tests/lbu                PASS             237      217       2        8  1.092
+riscv-tests/ld_st              PASS            1077      927     144        2  1.162
+riscv-tests/lh                 PASS             253      233       2        8  1.086
+riscv-tests/lhu                PASS             262      242       2        8  1.083
+riscv-tests/lui                PASS              35       29       0        2  1.207
+riscv-tests/lw                 PASS             267      247       2        8  1.081
+riscv-tests/or                 PASS             488      452       0       17  1.080
+riscv-tests/ori                PASS             187      169       0        8  1.107
+riscv-tests/sb                 PASS             464      418       0       22  1.110
+riscv-tests/sh                 PASS             517      471       0       22  1.098
+riscv-tests/simple             PASS               9        5       0        1  1.800
+riscv-tests/sll                PASS             493      457       0       17  1.079
+riscv-tests/slli               PASS             223      205       0        8  1.088
+riscv-tests/slt                PASS             459      423       0       17  1.085
+riscv-tests/slti               PASS             219      201       0        8  1.090
+riscv-tests/sltiu              PASS             219      201       0        8  1.090
+riscv-tests/sltu               PASS             459      423       0       17  1.085
+riscv-tests/sra                PASS             512      476       0       17  1.076
+riscv-tests/srai               PASS             238      220       0        8  1.082
+riscv-tests/srl                PASS             506      470       0       17  1.077
+riscv-tests/srli               PASS             232      214       0        8  1.084
+riscv-tests/st_ld              PASS             453      447       0        2  1.013
+riscv-tests/sub                PASS             457      421       0       17  1.086
+riscv-tests/sw                 PASS             524      478       0       22  1.096
+riscv-tests/xor                PASS             487      451       0       17  1.080
+riscv-tests/xori               PASS             189      171       0        8  1.105
+programs/bubble_sort           PASS            5650     3658     468      761  1.545
+programs/factorial             PASS            7110     5175      13      960  1.374
+programs/fibonacci             PASS          146236   122930       0    11652  1.190
+programs/matmul                PASS          108168    82458       0    12854  1.312
+random/rand_0001               PASS             473      385      10       38  1.229
+random/rand_0002               PASS             461      372      13       37  1.239
+random/rand_0003               PASS             445      355      12       38  1.254
+random/rand_0004               PASS             451      374      19       28  1.206
+random/rand_0005               PASS             449      373      16       29  1.204
+random/rand_0006               PASS             463      370      17       37  1.251
+random/rand_0007               PASS             469      380       5       41  1.234
+random/rand_0008               PASS             452      366      14       35  1.235
+random/rand_0009               PASS             439      363      12       31  1.209
+random/rand_0010               PASS             436      363      11       30  1.201
+random/rand_0011               PASS             455      354      13       43  1.285
+random/rand_0012               PASS             443      363      12       33  1.220
+random/rand_0013               PASS             460      370       8       40  1.243
+random/rand_0014               PASS             445      358      11       37  1.243
+random/rand_0015               PASS             426      360       6       29  1.183
+random/rand_0016               PASS             452      381       7       31  1.186
+random/rand_0017               PASS             430      347      13       34  1.239
+random/rand_0018               PASS             442      356      20       32  1.242
+random/rand_0019               PASS             442      365      15       30  1.211
+random/rand_0020               PASS             485      376      17       45  1.290
+random/rand_0021               PASS             427      351      12       31  1.217
+random/rand_0022               PASS             468      365      17       42  1.282
+random/rand_0023               PASS             445      357      18       34  1.246
+random/rand_0024               PASS             433      366      17       24  1.183
+random/rand_0025               PASS             461      387      18       27  1.191
+random/rand_0026               PASS             459      369      16       36  1.244
+random/rand_0027               PASS             458      370      24       31  1.238
+random/rand_0028               PASS             421      354      13       26  1.189
+random/rand_0029               PASS             438      356      16       32  1.230
+random/rand_0030               PASS             463      378      11       36  1.225
+random/rand_0031               PASS             443      370      13       29  1.197
+random/rand_0032               PASS             460      371      21       33  1.240
+random/rand_0033               PASS             450      368      20       30  1.223
+random/rand_0034               PASS             442      364       8       34  1.214
+random/rand_0035               PASS             461      364      19       38  1.266
+random/rand_0036               PASS             424      355       9       29  1.194
+random/rand_0037               PASS             462      375      15       35  1.232
+random/rand_0038               PASS             455      369      12       36  1.233
+random/rand_0039               PASS             455      362      11       40  1.257
+random/rand_0040               PASS             449      366      17       32  1.227
+random/rand_0041               PASS             461      368       9       41  1.253
+random/rand_0042               PASS             459      365      14       39  1.258
+random/rand_0043               PASS             466      374      14       38  1.246
+random/rand_0044               PASS             465      373      10       40  1.247
+random/rand_0045               PASS             456      362      18       37  1.260
+random/rand_0046               PASS             468      370      14       41  1.265
+random/rand_0047               PASS             423      347      14       30  1.219
+random/rand_0048               PASS             455      356      11       43  1.278
+random/rand_0049               PASS             442      358      16       33  1.235
+random/rand_0050               PASS             433      357      12       31  1.213
+riscv-tests/fence_i            SKIPPED     (needs self-modifying code + FENCE.I (Harvard core, Zifencei not implemented))
+riscv-tests/ma_data            SKIPPED     (misaligned loads/stores are not supported)
+
+per suite: directed 39/39  hazards 11/11  nopad 3/3  riscv-tests 40/40  programs 4/4  random 50/50
+assertion failures (all tests): 0
+
+FUNCTIONAL COVERAGE (summed over 147 tests)
+  hazard / control bins:
+    fwd_exmem_rs1               37243
+    fwd_exmem_rs2                6513
+    fwd_memwb_rs1               20667
+    fwd_memwb_rs2               11930
+    fwd_store_data               1322
+    fwd_priority                 3766
+    fwd_load_data                1910
+    fwd_into_branch              8590
+    fwd_into_jalr                5803
+    load_use_stall               1350
+    branch_taken                17027
+    branch_not_taken             9708
+    jal                           881
+    jalr                        11130
+    flush                       29038
+  retired instructions per opcode:
+    add         19839     addi        58573     and         10373     andi         5949  
+    auipc        6568     beq          1960     bge          4965     bgeu          468  
+    blt           343     bltu          542     bne         18457     csr             3  
+    ebreak          2     ecall           2     fence          43     jal           737  
+    jalr        11130     lb            671     lbu           612     lh            653  
+    lhu           627     lui          2112     lw          24610     or            741  
+    ori           494     other           0     sb           1000     sh            953  
+    sll           678     slli        20484     slt           527     slti          488  
+    sltiu         526     sltu          500     sra           477     srai        10367  
+    srl           763     srli        10277     sub          5722     sw          22836  
+    xor           477     xori          466  
+  other:
+    stall_flush_same_cycle          0
+lint (verilator -Wall) core_top           clean
+lint (verilator -Wall) core_single_cycle  clean
+
+SUMMARY: 147/147 passed  (icarus, pipe core, 7.3s)
