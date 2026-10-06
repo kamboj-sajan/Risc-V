@@ -1,6 +1,6 @@
 // rv32i_defs.svh - shared encodings for the rv32i-pipelined-core.
-// Plain `defines (not a package) so the same RTL reads cleanly in Icarus,
-// Verilator and Yosys.
+// Plain `defines (not a package) so the same RTL reads cleanly in all of
+// Icarus, Yosys and the Verilator linter.
 `ifndef RV32I_DEFS_SVH
 `define RV32I_DEFS_SVH
 

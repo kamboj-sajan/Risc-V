@@ -38,7 +38,12 @@ module core_top #(
     output logic [31:0] perf_flush_count
 );
   // ======================================================== hazard control
-  logic load_use, pc_stall, ifid_stall, ifid_flush, idex_flush;
+  logic pc_stall, ifid_stall, ifid_flush, idex_flush;
+  /* verilator lint_off UNUSEDSIGNAL */
+  // Raw load-use detect (before flush priority): observed only by the
+  // testbench coverage model (stall/flush same-cycle bin).
+  logic load_use;
+  /* verilator lint_on UNUSEDSIGNAL */
   logic ex_redirect;
   logic [31:0] ex_target;
 
@@ -93,7 +98,12 @@ module core_top #(
                         .funct7_5(ifid_instr[30]), .alu_ctrl(id_alu_ctrl));
 
   // WB-stage signals (declared here: the regfile write port lives in WB)
-  logic        memwb_valid, memwb_reg_write, memwb_mem_write, memwb_mem_read;
+  logic        memwb_valid, memwb_reg_write, memwb_mem_write;
+  /* verilator lint_off UNUSEDSIGNAL */
+  // MEM/WB "is a load" flag: carried for waveform debug and read by the
+  // testbench coverage model (load-data forwarding bin); no logic uses it.
+  logic        memwb_mem_read;
+  /* verilator lint_on UNUSEDSIGNAL */
   logic [31:0] memwb_pc, memwb_instr, memwb_wb_data, memwb_mem_addr, memwb_mem_wdata;
   logic [4:0]  memwb_rd;
   logic [3:0]  memwb_mem_mask;
@@ -139,7 +149,11 @@ module core_top #(
 
   logic [1:0]  fwd_a, fwd_b;
   logic [31:0] ex_rs1_val, ex_rs2_val, ex_alu_a, ex_alu_b, ex_alu_result, ex_result;
+  /* verilator lint_off UNUSEDSIGNAL */
+  // Branch comparison result: redirect already folds it in; kept as a named
+  // signal for the testbench's taken / not-taken coverage bins.
   logic        ex_cond_true;
+  /* verilator lint_on UNUSEDSIGNAL */
 
   forwarding_unit #(.FWD_EN(FWD_EN)) u_fwd (
       .idex_rs1, .idex_rs2,

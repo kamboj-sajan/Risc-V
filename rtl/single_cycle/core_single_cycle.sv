@@ -28,8 +28,14 @@ module core_single_cycle #(
   logic [31:0] target, wb_data, dmem_rdata, load_data, st_wdata;
   logic [3:0]  be, alu_ctrl;
   logic [4:0]  rs1, rs2, rd;
-  logic        reg_write, mem_read, mem_write, b_imm, branch, jal, jalr, uses_rs1, uses_rs2;
-  logic        cond_true, redirect;
+  logic        reg_write, mem_write, b_imm, branch, jal, jalr, uses_rs1, uses_rs2;
+  logic        redirect;
+  /* verilator lint_off UNUSEDSIGNAL */
+  // cond_true: read only by the testbench coverage model (taken/not-taken).
+  // mem_read : only the pipelined core's hazard unit needs it.
+  logic        cond_true;
+  logic        mem_read;
+  /* verilator lint_on UNUSEDSIGNAL */
   logic [1:0]  wb_sel, a_sel, alu_op;
   logic [2:0]  imm_sel;
 
@@ -67,10 +73,6 @@ module core_single_cycle #(
       default: wb_data = alu_result;
     endcase
   end
-
-  // mem_read only matters to the pipeline's hazard unit.
-  logic unused_ok;
-  assign unused_ok = mem_read;
 
   // ---------------- commit port: every non-reset cycle retires one instruction
   assign commit_valid     = ~rst;

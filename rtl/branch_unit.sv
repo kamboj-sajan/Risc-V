@@ -27,7 +27,10 @@ module branch_unit (
     endcase
   end
 
+  /* verilator lint_off UNUSEDSIGNAL */
+  // Bit 0 of rs1+imm is discarded on purpose: JALR target = (rs1+imm) & ~1.
   logic [31:0] jalr_sum;
+  /* verilator lint_on UNUSEDSIGNAL */
   assign jalr_sum = rs1 + imm;
   assign redirect = (branch & cond_true) | jal | jalr;
   assign target   = jalr ? {jalr_sum[31:1], 1'b0} : (pc + imm);

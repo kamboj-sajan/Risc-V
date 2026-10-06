@@ -17,6 +17,7 @@ import glob
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -98,6 +99,25 @@ def rtl_sources():
     files += sorted(glob.glob(os.path.join(ROOT, "rtl", "single_cycle", "*.sv")))
     files += [os.path.join(ROOT, "tb", f) for f in ("coverage.sv", "assertions.sv", "tb_top.sv")]
     return files
+
+
+def lint():
+    """verilator --lint-only -Wall on both cores; returns (ok, text)."""
+    if not shutil.which("verilator"):
+        return True, "lint: verilator not found, SKIPPED"
+    rtl = sorted(glob.glob(os.path.join(ROOT, "rtl", "*.sv")))
+    rtl += sorted(glob.glob(os.path.join(ROOT, "rtl", "single_cycle", "*.sv")))
+    out, ok = [], True
+    for top in ("core_top", "core_single_cycle"):
+        r = subprocess.run(["verilator", "--lint-only", "-Wall", "-I" + os.path.join(ROOT, "rtl"),
+                            "--top-module", top] + rtl,
+                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        warns = [ln for ln in r.stdout.splitlines() if ln.startswith("%")]
+        ok &= r.returncode == 0 and not warns
+        out.append("lint (verilator -Wall) %-18s %s" % (top, "clean" if not warns else
+                                                         "%d warnings" % len(warns)))
+        out += warns
+    return ok, "\n".join(out)
 
 
 def build_sim(args, simdir):
@@ -275,6 +295,7 @@ def main():
     ap.add_argument("--seed-base", type=int, default=1)
     ap.add_argument("--param", action="append", default=[],
                     help="override a tb_top parameter, e.g. FWD_EN=0 (mutation testing)")
+    ap.add_argument("--no-lint", action="store_true", help="skip the verilator -Wall lint step")
     ap.add_argument("--wall-timeout", type=int, default=900, help="seconds per simulation")
     ap.add_argument("-j", "--jobs", type=int, default=os.cpu_count() or 4)
     ap.add_argument("-v", "--verbose", action="store_true", help="print failure details")
@@ -286,6 +307,9 @@ def main():
     tag = "%s-%s%s" % (args.core, args.sim, "".join("-" + p for p in args.param))
     rundir = os.path.join(BUILD, "run", "iss" if args.iss_only else tag)
     print("toolchain: %sgcc   tests: %d   jobs: %d" % (toolchain.prefix(), len(tests), args.jobs))
+    lint_ok, lint_text = (True, "") if args.iss_only or args.no_lint else lint()
+    if lint_text:
+        print(lint_text)
     run_cmd = None if args.iss_only else build_sim(args, os.path.join(BUILD, "sim", tag))
 
     t0 = time.time()
@@ -310,6 +334,8 @@ def main():
         lines.append("assertion failures (all tests): %d" % afail)
     cov_lines, zero_bins = ([], []) if args.iss_only else coverage_table(results)
     lines += cov_lines
+    if lint_text:
+        lines.append(lint_text)
     lines.append("")
     lines.append("SUMMARY: %d/%d passed  (%s, %s core, %.1fs)" % (
         npass, len(results), "ISS only" if args.iss_only else args.sim, args.core, elapsed))
@@ -329,7 +355,9 @@ def main():
     cov_fail = bool(zero_bins) and full_run and args.core == "pipe" and not args.param
     if cov_fail:
         print("coverage hole: hazard bins with zero hits: %s" % ", ".join(zero_bins))
-    return 1 if failed or cov_fail else 0
+    if not lint_ok:
+        print("lint FAILED")
+    return 1 if failed or cov_fail or not lint_ok else 0
 
 
 if __name__ == "__main__":
