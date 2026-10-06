@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 0 1200 690" font-family="Helvetica, Arial, sans-serif" font-size="12">
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#222"/></marker>
+    <marker id="ab" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#1f6feb"/></marker>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#c0392b"/></marker>
+    <style>
+      .box{fill:#f6f8fa;stroke:#222;stroke-width:1.4}
+      .mem{fill:#fff7e6;stroke:#222;stroke-width:1.4}
+      .unit{fill:#fdecea;stroke:#c0392b;stroke-width:1.4}
+      .preg{fill:#d0d7de;stroke:#57606a;stroke-width:1}
+      .d{stroke:#222;stroke-width:1.4;fill:none;marker-end:url(#a)}
+      .n{stroke:#222;stroke-width:1.4;fill:none}
+      .f{stroke:#1f6feb;stroke-width:1.6;fill:none;marker-end:url(#ab)}
+      .fn{stroke:#1f6feb;stroke-width:1.6;fill:none}
+      .c{stroke:#c0392b;stroke-width:1.3;fill:none;stroke-dasharray:5 3;marker-end:url(#ar)}
+      .cn{stroke:#c0392b;stroke-width:1.3;fill:none;stroke-dasharray:5 3}
+      .t{fill:#111}
+      .s{fill:#57606a;font-size:11px}
+      .sb{fill:#1f6feb;font-size:11px}
+      .sr{fill:#c0392b;font-size:11px}
+      .h{font-weight:bold;font-size:15px;fill:#24292f}
+      .b{font-weight:bold}
+    </style>
+  </defs>
+  <rect width="1200" height="690" fill="#ffffff"/>
+
+  <!-- stage titles -->
+  <text class="h" x="95" y="22">IF</text>
+  <text class="h" x="335" y="22">ID</text>
+  <text class="h" x="630" y="22">EX</text>
+  <text class="h" x="880" y="22">MEM</text>
+  <text class="h" x="1085" y="22">WB</text>
+
+  <!-- pipeline registers -->
+  <rect class="preg" x="205" y="60" width="18" height="525"/><text class="s" x="196" y="600">IF/ID</text>
+  <rect class="preg" x="470" y="60" width="18" height="525"/><text class="s" x="461" y="600">ID/EX</text>
+  <rect class="preg" x="790" y="60" width="18" height="525"/><text class="s" x="776" y="600">EX/MEM</text>
+  <rect class="preg" x="990" y="60" width="18" height="525"/><text class="s" x="976" y="600">MEM/WB</text>
+
+  <!-- redirect / flush (EX -> IF) -->
+  <path class="c" d="M760,452 L775,452 L775,40 L37,40 L37,260"/>
+  <path class="c" d="M214,40 L214,60"/>
+  <path class="c" d="M479,40 L479,60"/>
+  <text class="sr" x="240" y="34">redirect + target (taken branch / JAL / JALR resolved in EX) → next-PC mux; flush IF/ID and ID/EX</text>
+
+  <!-- ================= IF ================= -->
+  <rect class="box" x="20" y="260" width="34" height="80"/><text class="t b" x="24" y="304">mux</text>
+  <rect class="box" x="70" y="270" width="60" height="60"/><text class="t b" x="79" y="296">pc_reg</text><text class="s" x="91" y="314">PC</text>
+  <rect class="box" x="125" y="170" width="50" height="34"/><text class="t b" x="139" y="192">+4</text>
+  <rect class="mem" x="110" y="380" width="82" height="92"/><text class="t b" x="131" y="404">imem</text><text class="s" x="116" y="422">64 KiB</text><text class="s" x="116" y="438">comb. read</text><text class="s" x="116" y="454">addr[15:2]</text>
+  <path class="d" d="M54,300 L70,300"/>
+  <path class="d" d="M130,300 L205,300"/>
+  <path class="d" d="M150,300 L150,380"/>
+  <path class="d" d="M150,300 L150,204"/>
+  <path class="d" d="M175,187 L190,187 L190,130 L12,130 L12,280 L20,280"/>
+  <path class="d" d="M192,440 L205,440"/>
+  <text class="s" x="155" y="296">pc</text>
+  
+
+  <!-- ================= ID ================= -->
+  <rect class="box" x="240" y="80" width="120" height="56"/><text class="t b" x="258" y="104">control</text><text class="s" x="252" y="122">+ alu_control</text>
+  <rect class="box" x="250" y="240" width="120" height="150"/><text class="t b" x="275" y="266">regfile</text><text class="s" x="258" y="286">32 x 32, x0 = 0</text><text class="s" x="258" y="302">2 read / 1 write</text><text class="s" x="258" y="318">write-through</text><text class="s" x="390" y="289">rs1 data</text><text class="s" x="390" y="369">rs2 data</text><text class="s" x="256" y="366">wr</text>
+  <rect class="box" x="255" y="420" width="110" height="44"/><text class="t b" x="272" y="447">imm_gen</text>
+  <rect class="unit" x="300" y="495" width="150" height="62"/><text class="t b" x="320" y="517">hazard_unit</text><text class="s" x="308" y="533">load-use: stall PC,</text><text class="s" x="308" y="548">IF/ID; bubble ID/EX</text>
+  <path class="d" d="M223,108 L240,108"/>
+  <path class="d" d="M223,300 L250,300"/>
+  <path class="d" d="M223,442 L255,442"/>
+  <path class="d" d="M360,108 L470,108"/><text class="s" x="372" y="102">ctrl, alu op</text>
+  <path class="d" d="M370,295 L470,295"/>
+  <path class="d" d="M370,375 L470,375"/>
+  <path class="d" d="M365,442 L470,442"/><text class="s" x="390" y="436">imm</text>
+  <path class="d" d="M223,230 L470,230"/><text class="s" x="390" y="224">pc</text>
+  <path class="c" d="M300,515 L100,515 L100,330"/><text class="sr" x="108" y="509">stall</text>
+  <path class="c" d="M300,545 L225,545"/>
+  <path class="c" d="M450,526 L470,526"/>
+
+  <!-- ================= EX ================= -->
+  <!-- forwarding buses -->
+  <path class="fn" d="M815,315 L815,205 L500,205 L500,345"/>
+  <path class="f" d="M500,265 L520,265"/>
+  <path class="f" d="M500,345 L520,345"/>
+  <path class="fn" d="M1070,300 L1070,575 L510,575 L510,280"/>
+  <path class="f" d="M510,280 L520,280"/>
+  <path class="f" d="M510,360 L520,360"/>
+  <text class="sb" x="560" y="199">EX/MEM.result (ALU or PC+4)</text>
+  <text class="sb" x="540" y="591">MEM/WB write value (load/PC+4/ALU)</text>
+  <!-- register operands -->
+  <path class="d" d="M488,295 L520,295"/>
+  <path class="d" d="M488,375 L520,375"/>
+  <rect class="box" x="520" y="255" width="30" height="50"/><text class="s" x="522" y="250">fwdA</text>
+  <rect class="box" x="520" y="335" width="30" height="50"/><text class="s" x="522" y="331">fwdB</text>
+  <!-- operand select -->
+  <rect class="box" x="585" y="255" width="30" height="50"/><text class="s" x="588" y="284">A</text>
+  <rect class="box" x="585" y="335" width="30" height="50"/><text class="s" x="588" y="364">B</text>
+  <path class="d" d="M550,280 L585,280"/>
+  <path class="d" d="M550,360 L585,360"/>
+  <path class="d" d="M488,230 L600,230 L600,255"/><text class="s" x="604" y="245">pc / 0</text>
+  <path class="d" d="M488,478 L600,478 L600,385"/><text class="s" x="604" y="400">imm</text>
+  <polygon class="box" points="635,250 695,280 695,350 635,380 635,330 650,315 635,300"/><text class="t b" x="652" y="320">ALU</text>
+  <path class="d" d="M615,280 L635,280"/>
+  <path class="d" d="M615,360 L635,360"/>
+  <path class="d" d="M695,315 L790,315"/><text class="s" x="705" y="309">result</text>
+  <!-- branch unit taps -->
+  <path class="d" d="M562,280 L562,440 L620,440"/>
+  <path class="d" d="M572,360 L572,458 L620,458"/>
+  <path class="d" d="M600,470 L620,470"/>
+  <path class="d" d="M572,410 L790,410"/><text class="s" x="680" y="404">store data (fwd rs2)</text>
+  <rect class="box" x="620" y="425" width="140" height="55"/><text class="t b" x="630" y="447">branch_unit</text><text class="s" x="630" y="465">compare, target</text>
+  <rect class="unit" x="540" y="505" width="190" height="48"/><text class="t b" x="552" y="526">forwarding_unit</text><text class="s" x="552" y="543">EX/MEM &gt; MEM/WB &gt; RF, never x0</text>
+  <path class="c" d="M535,505 L535,385"/><text class="sr" x="540" y="498">selA / selB</text>
+
+  <!-- ================= MEM ================= -->
+  <rect class="mem" x="830" y="230" width="140" height="110"/><text class="t b" x="876" y="254">dmem</text><text class="s" x="838" y="274">64 KiB, byte enables</text><text class="s" x="838" y="290">comb. read, sync write</text><text class="s" x="838" y="306">0x1_0000 = tohost</text><text class="s" x="838" y="322">(outside RAM)</text>
+  <rect class="box" x="830" y="380" width="90" height="60"/><text class="t b" x="866" y="404">lsu</text><text class="s" x="838" y="422">lanes, sign/zero</text>
+  <path class="d" d="M808,315 L830,315"/><text class="s" x="811" y="347">addr</text>
+  <path class="d" d="M808,410 L830,410"/>
+  <path class="d" d="M850,380 L850,340"/><text class="s" x="855" y="368">be, wdata</text>
+  <path class="d" d="M908,340 L908,380"/><text class="s" x="913" y="365">rdata</text>
+  <path class="d" d="M920,420 L990,420"/><text class="s" x="925" y="414">load data</text>
+  <path class="d" d="M808,200 L990,200"/><text class="s" x="880" y="194">result</text>
+
+  <!-- ================= WB ================= -->
+  <rect class="box" x="1022" y="180" width="30" height="260"/><text class="s" x="1024" y="315">wb</text>
+  <path class="d" d="M1008,200 L1022,200"/>
+  <path class="d" d="M1008,420 L1022,420"/>
+  <path class="d" d="M1052,300 L1095,300"/>
+  <rect class="box" x="1095" y="230" width="95" height="140"/><text class="t b" x="1104" y="254">commit port</text><text class="s" x="1104" y="276">valid, pc, instr</text><text class="s" x="1104" y="292">rd, we, wdata</text><text class="s" x="1104" y="308">mem_we, addr,</text><text class="s" x="1104" y="324">wdata, mask</text><text class="s" x="1104" y="346">+ perf counters</text>
+  <path class="d" d="M1062,300 L1062,625 L238,625 L238,365 L250,365"/>
+  <text class="s" x="560" y="640">register write: WB → regfile (written through to same-cycle ID reads)</text>
+
+  <!-- legend -->
+  <line x1="20" y1="672" x2="50" y2="672" stroke="#222" stroke-width="1.4"/><text class="s" x="56" y="676">datapath</text>
+  <line x1="130" y1="672" x2="160" y2="672" stroke="#1f6feb" stroke-width="1.6"/><text class="s" x="166" y="676">forwarding (bypass) paths</text>
+  <line x1="320" y1="672" x2="350" y2="672" stroke="#c0392b" stroke-width="1.3" stroke-dasharray="5 3"/><text class="s" x="356" y="676">hazard / flush / stall control</text>
+  <text class="s" x="560" y="676">every pipeline register: valid, pc, instr, rs1/rs2/rd, data + control; stall = hold, flush = bubble</text>
+</svg>
