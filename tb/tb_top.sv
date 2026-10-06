@@ -135,6 +135,28 @@ module tb_top #(
     end
   end
 
+  // ------------------------------------------------------------ cycle accounting
+  // Stall/flush events attributed to instructions that actually commit.
+  // EX/MEM and MEM/WB never stall, so the instruction in EX at cycle t is
+  // the one committing at t+2: delaying the EX-stage events by two cycles
+  // lines them up with the commit port.  (The hardware counters also count
+  // events of instructions younger than the final tohost store, e.g. the
+  // "j ." after it, which never retire.)
+  logic redir_d1 = 1'b0, redir_d2 = 1'b0, stall_d1 = 1'b0, stall_d2 = 1'b0;
+  int   committed_flushes = 0, committed_stalls = 0;
+`ifndef SINGLE_CYCLE
+  always @(posedge clk) begin
+    if (rst) begin
+      redir_d1 <= 1'b0; redir_d2 <= 1'b0; stall_d1 <= 1'b0; stall_d2 <= 1'b0;
+    end else begin
+      if (commit_valid && !done && redir_d2) committed_flushes++;
+      if (commit_valid && !done && stall_d2) committed_stalls++;
+      redir_d1 <= dut.ex_redirect;  redir_d2 <= redir_d1;
+      stall_d1 <= dut.pc_stall;     stall_d2 <= stall_d1;
+    end
+  end
+`endif
+
   // ------------------------------------------------------------ end of test
   // Sampled on the falling edge so the counters already include the cycle in
   // which the tohost store retired.
@@ -151,8 +173,9 @@ module tb_top #(
 `ifdef SINGLE_CYCLE
       expected_cycles = instret;
 `else
-      // 4 fill cycles + 1 per retired instruction + 1 per stall + 2 per flush
-      expected_cycles = instret + 4 + stalls + 2 * flushes;
+      // 4 fill cycles + 1 per retired instruction + 1 per load-use bubble
+      // + 2 per redirect, counting only events of committed instructions
+      expected_cycles = instret + 4 + committed_stalls + 2 * committed_flushes;
 `endif
       if (status != "TIMEOUT" && FLUSH_EN && expected_cycles != cycles) begin
         $display("ASSERT FAIL: cycle accounting cycles=%0d expected=%0d", cycles, expected_cycles);
